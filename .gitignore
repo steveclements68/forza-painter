@@ -4,3 +4,5 @@ __oldcode__
 .vscode
 preview.png
 tmp/*
+*.gpu.json
+*.pyc
