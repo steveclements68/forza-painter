@@ -142,6 +142,25 @@ Note: When you load these templates the shapes will be **grouped**, make sure yo
 - If more than one image is dragged in, it will queue them, completing them one by one.
 - **Advanced Users:** Consider tweaking the profiles in the `settings` folder and share them with other users. See #faq on the Discord for more info.
 
+## Optional GPU geometry generator:
+- This repo also includes an experimental Python/OpenCL generator that writes the same Forza-compatible `.json` shape data.
+- It keeps the target/current images on the GPU, scores many rotated ellipse candidates in batches, and applies only the winning candidate each step.
+- Install dependencies:
+```
+python -m pip install -r requirements-gpu.txt
+```
+- List available OpenCL devices:
+```
+python gpu_geometrize.py --list-devices
+```
+- Generate geometry from an image:
+```
+python gpu_geometrize.py "C:\My Pics\happy.jpg"
+```
+- Or drag one or more images onto `_gpu_geometrize_by_dragging_pic_here.bat`.
+- The GPU generator writes `.gpu.json` output into the same style of image-named folder as the main tool, for example `C:\My Pics\happy\happy.gpu.json`.
+- If OpenCL is unavailable, pass `--backend cpu` or `--allow-cpu-fallback` for the reference CPU path.
+
 ## Importing your generated `.json` geometry files:
 - Open Forza and load your template with the correct shape count
 - Ungroup it
